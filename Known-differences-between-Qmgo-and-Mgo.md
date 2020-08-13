@@ -1,6 +1,6 @@
 # Initial configuration is different
 
-`Qmgo` will refer to the way of official mongoDB driver, such as using `ReadPref` instead of `Mgo`'s `Mode`
+About initial configuration, `qmgo` will refer to some of the `official mongoDB driver`, such as using `ReadPref` instead of `Mgo`'s `Mode`
 
 ```go
 	cfg = Config{
