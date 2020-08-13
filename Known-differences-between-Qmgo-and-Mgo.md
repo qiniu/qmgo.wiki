@@ -1,4 +1,4 @@
-# Initial configuration differences
+# Initial configuration
 
 About initial configuration, `qmgo` will refer to some of the `official mongoDB driver`, such as using `ReadPref` instead of `Mgo`'s `Mode`
 
@@ -11,7 +11,7 @@ About initial configuration, `qmgo` will refer to some of the `official mongoDB 
 	}
 	cli, err := Open(context.Background(), &cfg)
 ```
-# Interface differences
+# Interface
 
 - Most interfaces need `Context` as parameter
 
@@ -30,7 +30,7 @@ Following codes are illegal in `qmgo` or `official mongoDB driver`, which is leg
 	err = cli.UpdateOne(context.Background(), filter, update)
 ```
    
-# The name of interface changes
+- The name of interface
 ```go
     Update(...) -> UpdateOne(...)
     Insert(...) -> InsertOne(...)
