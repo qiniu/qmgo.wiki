@@ -1,0 +1,142 @@
+- Start
+
+`import` and create a new connection
+```go
+import (
+    "context"
+  
+    "github.com/qiniu/qmgo"
+)
+
+ctx := context.Background()
+client, err := qmgo.NewClient(ctx, &qmgo.Config{Uri: "mongodb://localhost:27017"})
+db := client.Database("class")
+coll := db.Collection("user")
+```
+If your connection points to a fixed database and collection, we recommend using the following more convenient way to initialize the connection. 
+All operations are based on `cli` and no longer need to care about the database and collection.
+
+```go
+cli, err := qmgo.Open(ctx, &qmgo.Config{Uri: "mongodb://localhost:27017", Database: "class", Coll: "user"})
+```
+
+***The following examples will be based on `cli`, if you use the first way for initialization, replace `cli` with `client`、`db` or `coll`***
+
+After the initialization is successful, please `defer` to close the connection
+
+```go
+defer func() {
+if err = cli.Close(ctx); err != nil {
+        panic(err)
+    }
+}()
+```
+
+- Create index
+
+Before doing the operation, we first initialize some data:
+
+```go
+type UserInfo struct {
+	Name   string `bson:"name"`
+	Age    uint16 `bson:"age"`
+	Weight uint32 `bson:"weight"`
+}
+
+var oneUserInfo = UserInfo{
+    Name: "xm",
+    Age: 7,
+    Weight: 40,
+}
+```
+
+Create index
+
+```go
+cli.EnsureIndexes(ctx, []string{}, []string{"age", "name,weight"})
+```
+
+- Insert a document
+
+```go
+// insert one document
+result, err := cli.Insert(ctx, oneUserInfo)
+```
+
+- Find a document
+
+```go
+// find one document
+  one := UserInfo{}
+  err = cli.Find(ctx, bson.M{"name": oneUserInfo.Name}).One(&one)
+```
+
+- Delete documents
+
+```go
+err = cli.Remove(ctx, bson.M{"age": 7})
+```
+
+- Insert multiple data
+
+```go
+// multiple insert
+var batchUserInfoI = []interface{}{
+	UserInfo{Name: "a1", Age: 6, Weight: 20},
+	UserInfo{Name: "b2", Age: 6, Weight: 25},
+	UserInfo{Name: "c3", Age: 6, Weight: 30},
+	UserInfo{Name: "d4", Age: 6, Weight: 35},
+	UserInfo{Name: "a1", Age: 7, Weight: 40},
+	UserInfo{Name: "a1", Age: 8, Weight: 45},
+}
+result, err = cli.Collection.InsertMany(ctx, batchUserInfoI)
+```
+
+- Search all, sort and limit
+```go
+// find all, sort and limit
+batch := []UserInfo{}
+cli.Find(ctx, bson.M{"age": 6}).Sort("weight").Limit(7).All(&batch)
+```
+- Count
+````go
+count, err := cli.Find(ctx, bson.M{"age": 6}).Count()
+````
+
+- Update
+````go
+// UpdateOne one
+err := cli.UpdateOne(ctx, bson.M{"name": "d4"}, bson.M{"$set": bson.M{"age": 7}})
+
+// UpdateAll
+result, err := cli.UpdateAll(ctx, bson.M{"age": 6}, bson.M{"$set": bson.M{"age": 10}})
+````
+
+- Select
+````go
+err := cli.Find(ctx, bson.M{"age": 10}).Select(bson.M{"age": 1}).One(&one)
+````
+
+- Aggregate
+```go
+matchStage := bson.D{{"$match", []bson.E{{"weight", bson.D{{"$gt", 30}}}}}}
+groupStage := bson.D{{"$group", bson.D{{"_id", "$name"}, {"total", bson.D{{"$sum", "$age"}}}}}}
+var showsWithInfo []bson.M
+err = cli.Aggregate(context.Background(), Pipeline{matchStage, groupStage}).All(&showsWithInfo)
+```
+
+- Pool Monitor
+````go
+poolMonitor := &event.PoolMonitor{
+	Event: func(evt *event.PoolEvent) {
+		switch evt.Type {
+		case event.GetSucceeded:
+			fmt.Println("GetSucceeded")
+		case event.ConnectionReturned:
+			fmt.Println("ConnectionReturned")
+		}
+	},
+}
+cli, err := Open(ctx, &Config{Uri: URI, Database: DATABASE, Coll: COLL, PoolMonitor: poolMonitor})
+
+````
