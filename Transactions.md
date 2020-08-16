@@ -1,7 +1,6 @@
 ## precondition：
 - version of mongoDB server >= v4.0
-- Topology of mongoDB server can't be Single
-
+- Topology of mongoDB server should be replica set
 ## Usage
 - You can use transactions:
 ````go
