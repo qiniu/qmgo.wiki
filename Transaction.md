@@ -51,4 +51,4 @@ _, err = s.StartTransaction(ctx, callback)
 - In MongoDB 4.2 and earlier, you cannot create collections in transctions. Write operations that result in document inserts (e.g. insert or update operations with upsert: true) must be on existing collections if run inside transactions.
 - Starting in MongoDB 4.4, you can create collections in transactions implicitly or explicitly. You must use MongoDB drivers updated for 4.4, however. See Create Collections and Indexes In a Transaction for details.
 - [More examples](https://github.com/qiniu/qmgo/blob/master/session_test.go)
-
+- [Official manual about transactions](https://docs.mongodb.com/manual/core/transactions/#transactions)
