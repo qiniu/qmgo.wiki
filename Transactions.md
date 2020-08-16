@@ -3,7 +3,7 @@
 - Topology of mongoDB server can't be Single
 
 ## Usage
-- You can use transaction:
+- You can use transactions:
 ````go
 callback := func(sessCtx context.Context) (interface{}, error) {
     // Important: make sure the sessCtx used in every operation in the whole transaction
