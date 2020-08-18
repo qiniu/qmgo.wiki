@@ -41,10 +41,9 @@ _, err = s.StartTransaction(ctx, callback)
 
 ### notes
 - Make sure all operations in transaction use the sessCtx as context parameter
-- Don't forget to call EndSession if session is not used anymore
+- Don't forget to call EndSession after action is done, if you create session yourself.
 - **Timeout**: If operations in transaction takes more than(include equal) 120s, the operations will not take effect
-- **Retry**: If operations in transaction return qmgo.ErrTransactionRetry, the whole transaction will retry, so this transaction must be idempotent
-
+- **Retry**: If operations in transaction return qmgo.ErrTransactionRetry, the whole transaction will retry, so this transaction must be idempotent.
   check TestSession_RetryTransAction in [retry example](https://github.com/qiniu/qmgo/blob/master/session_test.go#L141)
 - If the ctx parameter already has a Session attached to it, it will be replaced by this session.
 - In MongoDB 4.2 and earlier, you cannot create collections in transctions. Write operations that result in document inserts (e.g. insert or update operations with upsert: true) must be on existing collections if run inside transactions.
