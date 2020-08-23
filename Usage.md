@@ -159,7 +159,7 @@ result, err = cli.DoTransaction(ctx, callback)
 ````
 [Must Read: More about transaction](https://github.com/qiniu/qmgo/wiki/Transaction)
 
-- predefine operator keys
+- Predefine operator keys
 ````go
 // aggregate
 matchStage := bson.D{{operator.Match, []bson.E{{"weight", bson.D{{operator.Gt, 30}}}}}}
