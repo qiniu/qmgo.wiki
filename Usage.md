@@ -159,3 +159,11 @@ result, err = cli.DoTransaction(ctx, callback)
 ````
 [Must Read: More about transaction](https://github.com/qiniu/qmgo/wiki/Transaction)
 
+- predefine operator keys
+````go
+// aggregate
+matchStage := bson.D{{operator.Match, []bson.E{{"weight", bson.D{{operator.Gt, 30}}}}}}
+groupStage := bson.D{{operator.Group, bson.D{{"_id", "$name"}, {"total", bson.D{{operator.Sum, "$age"}}}}}}
+var showsWithInfo []bson.M
+err = cli.Aggregate(context.Background(), Pipeline{matchStage, groupStage}).All(&showsWithInfo)
+````
