@@ -6,8 +6,9 @@ Generally, User use `Hook` will implement the callback method through the operat
 
 So the `Hook v1` of `Qmgo` will be different from the "general" `Hook` implementation:
 
--The user implements the struct method of Hook, and passes it to `Qmgo` through `options` of a specific operation, and `Qmgo` automatically do callback.
--If the `Hook` operation fails, there is no function to roll back the database operation in this version.
+- The user implements the struct method of Hook, and passes it to `Qmgo` through `options` of a specific operation, then `Qmgo` automatically do callback.
+
+- If the `Hook` operation fails, there is no rollback operation in current version.
 
 ## Insert Hook
 
@@ -26,7 +27,7 @@ In the `InsertOne` process
 
 - Pass in `options.InsertOneOptions` to make `Hook` work.
 
-- If you use the document `User` to directly implement the method and modify the document in `BeforeInsert()`, the modified document will be inserted into the database
+- If you use the document `User` to implement the method and modify the document in `BeforeInsert()`, the modified document will be inserted into the database
 
 ```go
 type User struct {
@@ -42,7 +43,6 @@ func (u *User) AfterInsert() error {
 	return nil
 }
 
-// --- running codes:
 u := &User{Name: "Alice", Age: 7}
 _, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
   InsertHook: u,
@@ -75,7 +75,6 @@ func (u *User) AfterInsert() error {
 	return nil
 }
 
-// --- running codes:
 u1 := &User{Name: "jz", Age: 7}
 u2 := &User{Name: "xm", Age: 7}
 us := []*User{u1, u2}
@@ -114,6 +113,7 @@ func (u *MyUpdateHook) AfterUpdate() error {
 	u.afterUpdateCount++
 	return nil
 }
+
 u := User{Name: "jz", Age: 7}
 uh := &MyUpdateHook{}
 _, err := cli.InsertOne(context.Background(), u)
