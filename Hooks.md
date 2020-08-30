@@ -1,6 +1,6 @@
 # About Hooks v1:
 
-This is the first version of `Hook` of `Qmgo`. The Usage may change.
+This is the version 1 of `Hook` of `Qmgo`. The Usage may change.
 
 Generally, User use `Hook` will implement the callback method through the operated document. But many operations of `Qmgo` don't have documents as parameter(like Update method), which we think it's a very concise way.
 
