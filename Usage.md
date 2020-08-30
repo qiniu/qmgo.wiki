@@ -43,7 +43,7 @@ type UserInfo struct {
 	Weight uint32 `bson:"weight"`
 }
 
-var oneUserInfo = UserInfo{
+var userInfo = UserInfo{
     Name: "xm",
     Age: 7,
     Weight: 40,
@@ -60,7 +60,7 @@ cli.EnsureIndexes(ctx, []string{}, []string{"age", "name,weight"})
 
 ```go
 // insert one document
-result, err := cli.Insert(ctx, oneUserInfo)
+result, err := cli.Insert(ctx, userInfo)
 ```
 
 - Find a document
@@ -68,7 +68,7 @@ result, err := cli.Insert(ctx, oneUserInfo)
 ```go
 // find one document
   one := UserInfo{}
-  err = cli.Find(ctx, bson.M{"name": oneUserInfo.Name}).One(&one)
+  err = cli.Find(ctx, bson.M{"name": userInfo.Name}).One(&one)
 ```
 
 - Delete documents
@@ -81,7 +81,7 @@ err = cli.Remove(ctx, bson.M{"age": 7})
 
 ```go
 // multiple insert
-var batchUserInfoI = []interface{}{
+var userInfos = []UserInfo{
 	UserInfo{Name: "a1", Age: 6, Weight: 20},
 	UserInfo{Name: "b2", Age: 6, Weight: 25},
 	UserInfo{Name: "c3", Age: 6, Weight: 30},
@@ -89,7 +89,7 @@ var batchUserInfoI = []interface{}{
 	UserInfo{Name: "a1", Age: 7, Weight: 40},
 	UserInfo{Name: "a1", Age: 8, Weight: 45},
 }
-result, err = cli.Collection.InsertMany(ctx, batchUserInfoI)
+result, err = cli.Collection.InsertMany(ctx, userInfos)
 ```
 
 - Search all, sort and limit
@@ -125,7 +125,8 @@ var showsWithInfo []bson.M
 err = cli.Aggregate(context.Background(), Pipeline{matchStage, groupStage}).All(&showsWithInfo)
 ```
 
-- Pool Monitor
+- Support Options when create connection
+
 ````go
 poolMonitor := &event.PoolMonitor{
 	Event: func(evt *event.PoolEvent) {
@@ -137,13 +138,17 @@ poolMonitor := &event.PoolMonitor{
 		}
 	},
 }
-cli, err := Open(ctx, &Config{Uri: URI, Database: DATABASE, Coll: COLL, PoolMonitor: poolMonitor})
+opt := options.Client().SetPoolMonitor(poolMonitor)  // more options use the chain options.
+cli, err := Open(ctx, &Config{Uri: URI, Database: DATABASE, Coll: COLL}, opt) 
+
 
 ````
 
-- Transaction
 
-The super simple and powerful transaction, build-in feature like `timeout`、`retry`:
+
+- Transactions
+
+The super simple and powerful transaction, with features like `timeout`、`retry`:
 ````go
 callback := func(sessCtx context.Context) (interface{}, error) {
     // Important: make sure the sessCtx used in every operation in the whole transaction
@@ -157,7 +162,7 @@ callback := func(sessCtx context.Context) (interface{}, error) {
 }
 result, err = cli.DoTransaction(ctx, callback)
 ````
-[Must Read: More about transaction](https://github.com/qiniu/qmgo/wiki/Transaction)
+[More about transaction](https://github.com/qiniu/qmgo/wiki/Transactions)
 
 - Predefine operator keys
 ````go
