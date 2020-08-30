@@ -127,7 +127,7 @@ cli.UpdateAll(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age": 27}}
 
 ## Remove Hook
 
-实现`Update`操作的`Hook`，用户需要实现结构体方法：
+实现`Remove`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
 BeforeRemove() error
