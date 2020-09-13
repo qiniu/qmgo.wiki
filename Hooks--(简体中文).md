@@ -23,7 +23,10 @@ AfterInsert() error
 在`InsertOne`流程中
 
 - 通过自定义结构(下例的`User`)实现`Insert` 的`Hook`的方法
--  通过`options.InsertOneOptions`传入来实现`Hook`回调。
+
+- 通过`options.InsertOneOptions`传入来实现`Hook`回调
+
+- 如果第二个参数`doc`实现了`Insert` 的`Hook`的方法，那么可以不传入`options.InsertOneOptions`
 
 - 如果使用文档`User`来直接实现`Hook`的方法，在`BeforeInsert()`中修改文档，修改后的文档会被插入数据库
 
@@ -41,11 +44,14 @@ func (u *User) AfterInsert() error {
 	return nil
 }
 
-// --- running codes:
 u := &User{Name: "Alice", Age: 7}
-_, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
-  InsertHook: u,
-})
+
+_, err := cli.InsertOne(context.Background(), u)
+
+// 下面的例子也可以工作
+// _, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
+//  InsertHook: u,
+// })
 ```
 
 ### InsertMany Hook
@@ -53,7 +59,10 @@ _, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
 在`InsertMany`流程中
 
 - 通过自定义结构(下例的`User`)实现`Insert` 的`Hook`方法, 
+
 - 通过`options.InsertManyOptions`传入来实现`Hook`回调。
+
+- 如果第二个参数`docs`实现了`Insert` 的`Hook`的方法，那么可以不传入`options.InsertManyOptions`
 
 - 如果使用文档`User`来直接实现`Hook`方法，在`BeforeInsert()`中修改文档，修改后的文档会被插入数据库
 
@@ -73,13 +82,17 @@ func (u *User) AfterInsert() error {
 	return nil
 }
 
-// --- running codes:
 u1 := &User{Name: "jz", Age: 7}
 u2 := &User{Name: "xm", Age: 7}
 us := []*User{u1, u2}
 _, err := cli.InsertMany(ctx, us, options.InsertManyOptions{
   InsertHook: us,
 })
+
+// 下面的代码也能够工作
+// _, err := cli.InsertMany(ctx, us, options.InsertManyOptions{
+//  InsertHook: us,
+// })
 ```
 
 ## Update Hook
@@ -91,9 +104,10 @@ BeforeUpdate() error
 AfterUpdate() error
 ```
 
-在`UpdateOne`/`UpdateAll`流程中
+### `UpdateOne`/`UpdateAll`
 
-- 通过自定义结构(下例中的`MyUpdateHook`)实现`Insert` 的`Hook`方法
+- 通过自定义结构(下例中的`MyUpdateHook`)实现`Update` 的`Hook`方法
+
 - 通过`options.UpdateOptions`传入来实现`Hook`回调。
 
 - 如果使用文档`User`来直接实现`Hook`方法，在方法中对文档进行操作，***不会*** 对写入数据库中的文档产生影响。
@@ -123,6 +137,43 @@ err = cli.UpdateOne(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age"
 cli.UpdateAll(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age": 27}}, options.UpdateOptions{
   UpdateHook: uh,
 })
+```
+
+### `UpdateWithDocument `
+
+- 通过自定义结构(下例中的`User`)实现`Update` 的`Hook`方法
+
+- 通过`options.UpdateOptions`传入来实现`Hook`回调。
+
+- 如果第3个参数doc实现了`Update`的`Hook`方法，则`options.UpdateOptions`可以不传入
+
+- 如果使用文档`User`来直接实现`Hook`方法，在方法中对文档进行操作，会将改写的文档更新到数据库。
+
+```go
+type User struct {
+	Name string `bson:"name"`
+	Age  int    `bson:"age"`
+
+	beforeUpdate int
+	afterUpdate  int
+}
+
+func (u *User) BeforeUpdate() error {
+	u.beforeUpdate++
+	return nil
+}
+
+func (u *User) AfterUpdate() error {
+	u.afterUpdate++
+	return nil
+}
+
+err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
+
+// 下面的代码也可以工作
+// err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u, options.UpdateOptions{
+//		UpdateHook: u,
+// })
 ```
 
 ## Remove Hook
