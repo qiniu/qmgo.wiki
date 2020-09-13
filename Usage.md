@@ -1,21 +1,3 @@
-## Features
-- CRUD to documents
-- Sort、limit、count、select、distinct
-- Transactions
-- Hooks
-- Automatically default and custom fields
-- Predefine operator keys
-- Aggregate、indexes operation、cursor
-- All options when create connection, like: connection pool、pool monitor、auth、readPreference
-
-## Installation
-
-- Use `go mod` to automatically install dependencies by `import github.com/qiniu/qmgo`
-
-Or 
-
-- Use `go get github.com/qiniu/qmgo`
-
 ## Usage
 
 - Start
