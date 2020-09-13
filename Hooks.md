@@ -83,8 +83,8 @@ func (u *User) AfterInsert() error {
 	return nil
 }
 
-u1 := &User{Name: "jz", Age: 7}
-u2 := &User{Name: "xm", Age: 7}
+u1 := &User{Name: "Lucas", Age: 7}
+u2 := &User{Name: "Alice", Age: 7}
 us := []*User{u1, u2}
 
 _, err := cli.InsertMany(ctx, us)
@@ -126,16 +126,16 @@ func (u *MyUpdateHook) AfterUpdate() error {
 	return nil
 }
 
-u := User{Name: "jz", Age: 7}
+u := User{Name: "Lucas", Age: 7}
 uh := &MyUpdateHook{}
 _, err := cli.InsertOne(context.Background(), u)
 ast.NoError(err)
 
-err = cli.UpdateOne(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age": 27}}, options.UpdateOptions{
+err = cli.UpdateOne(ctx, bson.M{"name": "Lucas"}, bson.M{operator.Set: bson.M{"age": 27}}, options.UpdateOptions{
   UpdateHook: uh,
 })
 
-cli.UpdateAll(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age": 27}}, options.UpdateOptions{
+cli.UpdateAll(ctx, bson.M{"name": "Lucas"}, bson.M{operator.Set: bson.M{"age": 27}}, options.UpdateOptions{
   UpdateHook: uh,
 })
 ```
