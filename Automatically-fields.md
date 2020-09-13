@@ -11,6 +11,9 @@ type User struct {
 	Name string `bson:"name"`
 	Age  int    `bson:"age"`
 }
+u := &User{Name: "Lucas", Age: 7}
+_, err := cli.InsertOne(context.Background(), u)
+// createAt、updateAt and _id will be generated automatically 
 ````
 
 - Support fields:
@@ -44,6 +47,14 @@ type User struct {
 func (u *User) CustomFields() field.CustomFieldsBuilder {
     return field.NewCustom().SetCreateAt("CreateTimeAt").SetUpdateAt("UpdateTimeAt").SetId("MyId")
 }
+
+u := &User{Name: "Lucas", Age: 7}
+_, err := cli.InsertOne(context.Background(), u)
+// CreateTimeAt、UpdateTimeAt and MyId will be generated automatically 
+  
+// suppose Id and ui is ready
+err = cli.UpdateWithDocument(context.Background(), bson.M{"_id": Id}, &ui)
+// UpdateTimeAt will update
 ```
 
 - Supported fields
