@@ -18,7 +18,7 @@ BeforeInsert() error
 AfterInsert() error
 ```
 
-### InsertOne Hook
+### InsertOne
 
 在`InsertOne`流程中
 
@@ -54,7 +54,7 @@ _, err := cli.InsertOne(context.Background(), u)
 // })
 ```
 
-### InsertMany Hook
+### InsertMany
 
 在`InsertMany`流程中
 
@@ -185,7 +185,7 @@ BeforeRemove() error
 AfterRemove() error
 ```
 
-在`Remove`/`RemoveAll`流程中
+### `Remove`/`RemoveAll`
 
 - 自定义结构(下例中的`MyRemoveHook`)实现`Remove` 的`Hook`方法
 - 通过`options.RemoveOptions`传入来实现`Hook`回调。
@@ -226,7 +226,7 @@ BeforeQuery() error
 AfterQuery() error
 ```
 
-在`Find().One/Find().All()`流程中，
+### `Find().One/Find().All()`
 
 - 自定义结构(下例中的`MyQueryHook`)实现`Query` 的`Hook`方法
 - 通过`options.FindOptions`传入来实现`Hook`回调。
