@@ -19,13 +19,15 @@ BeforeInsert() error
 AfterInsert() error
 ```
 
-### InsertOne Hook
+### InsertOne
 
 In the `InsertOne` process
 
 - Implement the `Hook` method of `Insert` through a custom struct (`User` in the following example)
 
-- Pass in `options.InsertOneOptions` to make `Hook` work.
+- Pass in `options.InsertOneOptions` to make `Hook` work
+
+- If the second parameter doc implement the `Hook` method, `options.InsertOneOptions` can be ignore in InsertOne.
 
 - If you use the document `User` to implement the method and modify the document in `BeforeInsert()`, the modified document will be inserted into the database
 
@@ -44,18 +46,24 @@ func (u *User) AfterInsert() error {
 }
 
 u := &User{Name: "Alice", Age: 7}
-_, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
-  InsertHook: u,
-})
+
+_, err := cli.InsertOne(context.Background(), u)
+
+// following example also works
+// _, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
+//  InsertHook: u,
+// })
 ```
 
-### InsertMany Hook
+### InsertMany
 
 In the `InsertMany` process
 
 - Implement the `Hook` method of `Insert` through a custom structure (`User` in the following example),
 
 - Pass in `options.InsertManyOptions` to make `Hook` work.
+
+- If the second parameter `docs` implement the `Hook` method, `options.InsertManyOptions` can be ignore in `InsertMany`.
 
 - If you use the document `User` to implement method and modify the document in `BeforeInsert()`, the modified document will be inserted into the database
 
@@ -78,9 +86,13 @@ func (u *User) AfterInsert() error {
 u1 := &User{Name: "jz", Age: 7}
 u2 := &User{Name: "xm", Age: 7}
 us := []*User{u1, u2}
-_, err := cli.InsertMany(ctx, us, options.InsertManyOptions{
-  InsertHook: us,
-})
+
+_, err := cli.InsertMany(ctx, us)
+
+// following example also works
+// _, err := cli.InsertMany(ctx, us, options.InsertManyOptions{
+//  InsertHook: us,
+// })
 ```
 
 ## Update Hook
@@ -92,9 +104,9 @@ BeforeUpdate() error
 AfterUpdate() error
 ```
 
-In the `UpdateOne`/`UpdateAll` process
+### `UpdateOne`/`UpdateAll`
 
-- Implement the `Hook` method of `Insert` through a custom struct (`MyUpdateHook` in the following example)
+- Implement the `Hook` method of `Update` through a custom struct (`MyUpdateHook` in the following example)
 
 - Pass in `options.UpdateOptions` to make `Hook` work.
 
@@ -126,6 +138,39 @@ err = cli.UpdateOne(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age"
 cli.UpdateAll(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age": 27}}, options.UpdateOptions{
   UpdateHook: uh,
 })
+```
+
+### UpdateWithDocument
+
+- Implement the `Hook` method of `Update` through a custom struct (`User` in the following example)
+
+- Pass in `options.UpdateOptions` to make `Hook` work.
+
+- If the third parameter `doc` implement the `Hook` method, `options.UpdateOptions` can be ignore in `UpdateWithDocument`.
+
+- If you use the document `User` to directly implement methods and modify the document in the `BeforeUpdate()`, ***will not*** affect the document written in the database.
+
+```go
+type User struct {
+	Name string `bson:"name"`
+	Age  int    `bson:"age"`
+
+	beforeUpdate int
+	afterUpdate  int
+}
+
+func (u *User) BeforeUpdate() error {
+	u.beforeUpdate++
+	return nil
+}
+
+func (u *User) AfterUpdate() error {
+	u.afterUpdate++
+	return nil
+}
+
+err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
+
 ```
 
 ## Remove Hook
