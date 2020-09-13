@@ -1,4 +1,4 @@
-Qmgo support two ways to make specific fields automatically update in specific API:
+Qmgo support two ways to make specific fields automatically update in specific API, check [examples here](https://github.com/qiniu/qmgo/blob/master/field_test.go):
 
 # Default fields
 
