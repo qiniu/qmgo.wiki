@@ -186,7 +186,7 @@ BeforeRemove() error
 AfterRemove() error
 ```
 
-In the `Remove`/`RemoveAll` process
+### `Remove`/`RemoveAll`
 
 - A custom structure (`MyRemoveHook` in the following example) implements the `Hook` method of `Remove`
 
@@ -228,7 +228,7 @@ BeforeQuery() error
 AfterQuery() error
 ```
 
-In the `Find().One/Find().All()` process,
+### `Find().One/Find().All()`
 
 - A custom struct (`MyQueryHook` in the following example) implements the `Hook` method of `Query`
 - Pass in `options.FindOptions` to make `Hook` work.
