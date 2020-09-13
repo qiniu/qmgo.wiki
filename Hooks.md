@@ -148,7 +148,7 @@ cli.UpdateAll(ctx, bson.M{"name": "jz"}, bson.M{operator.Set: bson.M{"age": 27}}
 
 - If the third parameter `doc` implement the `Hook` method, `options.UpdateOptions` can be ignore in `UpdateWithDocument`.
 
-- If you use the document `User` to directly implement methods and modify the document in the `BeforeUpdate()`, ***will not*** affect the document written in the database.
+- If you use the document `User` to directly implement methods and modify the document in the `BeforeUpdate()`, the modified document will be updated into the database.
 
 ```go
 type User struct {
@@ -171,6 +171,10 @@ func (u *User) AfterUpdate() error {
 
 err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
 
+// following example also works
+// err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u, options.UpdateOptions{
+//		UpdateHook: u,
+// })
 ```
 
 ## Remove Hook
