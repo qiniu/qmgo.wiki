@@ -6,10 +6,9 @@ Qmgo support two ways to make specific fields automatically update in specific A
 
 ````go
 type User struct {
-	field.DefaultField `bson:",inline"`
-
-	Name string `bson:"name"`
-	Age  int    `bson:"age"`
+    field.DefaultField `bson:",inline"`
+    Name string `bson:"name"`
+    Age  int    `bson:"age"`
 }
 u := &User{Name: "Lucas", Age: 7}
 _, err := cli.InsertOne(context.Background(), u)
@@ -30,7 +29,7 @@ _, err := cli.InsertOne(context.Background(), u)
 
 `CustomFields() field.CustomFieldsBuilder`
 
-- Define the custom fields associated with `createAt`、`updateAt` and `_id`, Qmgo will update them in update and insert operation.
+- Define the custom fields, Qmgo will update them in update and insert operation.
 
 ```go
 type User struct {
