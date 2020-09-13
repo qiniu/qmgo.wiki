@@ -7,6 +7,10 @@
 所以`Qmgo`的`Hook v1`和一般的`Hook`实现会有不同：
 
 - 用户自己实现Hook的结构体方法，通过具体某个操作的`options`传递给`Qmgo`，`Qmgo` 自动回调
+
+- 这3个API `InsertOne`、`InsertMany` and `UpdateWithDocument` 的回调可以更简单，不依赖于options
+
+
 - 如果`Hook`操作失败，暂时没有做回滚数据库操作的功能
 
 ## Insert Hook
