@@ -1,3 +1,23 @@
+## Features
+- CRUD to documents
+- Sort、limit、count、select、distinct
+- Transactions
+- Hooks
+- Automatically default and custom fields
+- Predefine operator keys
+- Aggregate、indexes operation、cursor
+- All options when create connection, like: connection pool、pool monitor、auth、readPreference
+
+## Installation
+
+- Use `go mod` to automatically install dependencies by `import github.com/qiniu/qmgo`
+
+Or 
+
+- Use `go get github.com/qiniu/qmgo`
+
+## Usage
+
 - Start
 
 `import` and create a new connection
@@ -125,7 +145,7 @@ var showsWithInfo []bson.M
 err = cli.Aggregate(context.Background(), Pipeline{matchStage, groupStage}).All(&showsWithInfo)
 ```
 
-- Support Options when create connection
+- Support All mongoDB Options when create connection
 
 ````go
 poolMonitor := &event.PoolMonitor{
@@ -143,8 +163,6 @@ cli, err := Open(ctx, &Config{Uri: URI, Database: DATABASE, Coll: COLL}, opt)
 
 
 ````
-
-
 
 - Transactions
 
@@ -172,3 +190,68 @@ groupStage := bson.D{{operator.Group, bson.D{{"_id", "$name"}, {"total", bson.D{
 var showsWithInfo []bson.M
 err = cli.Aggregate(context.Background(), Pipeline{matchStage, groupStage}).All(&showsWithInfo)
 ````
+
+- Hooks
+
+Qmgo flexible hooks:
+
+````go
+type User struct {
+	Name         string    `bson:"name"`
+	Age          int       `bson:"age"`
+}
+func (u *User) BeforeInsert() error {
+  	fmt.Println("before insert called")
+	return nil
+}
+func (u *User) AfterInsert() error {
+ 	fmt.Println("after insert called")
+  	return nil
+}
+
+u := &User{Name: "Alice", Age: 7}
+_, err := cli.InsertOne(context.Background(), u, options.InsertOneOptions{
+  InsertHook: u,
+})
+````
+[More about hooks](https://github.com/qiniu/qmgo/wiki/Hooks)
+
+- Automatically fields
+
+    Qmgo support two ways to make specific fields automatically update in specific API
+   
+    - Default fields
+    
+    Inject `field.DefaultField` in document struct, Qmgo will update `createAt`、`updateAt` and `_id` in update and insert operation.
+    
+    ````go
+       type User struct {
+        field.DefaultField `bson:",inline"`
+       
+        Name string `bson:"name"`
+        Age  int    `bson:"age"`
+       }
+    ```` 
+
+    - Custom fields
+    
+    Define the custom fields associated with `createAt`、`updateAt` and `_id`, Qmgo will update them in update and insert operation.
+
+    ```go
+    type User struct {
+        Name string `bson:"name"`
+        Age  int    `bson:"age"`
+    
+        MyId         string    `bson:"myId"`
+        CreateTimeAt time.Time `bson:"createTimeAt"`
+        UpdateTimeAt int64     `bson:"updateTimeAt"`
+    }
+    // Define the custom fields
+    func (u *User) CustomFields() field.CustomFieldsBuilder {
+        return field.NewCustom().SetCreateAt("CreateTimeAt").SetUpdateAt("UpdateTimeAt").SetId("MyId")
+    }
+    ```
+
+[examples here](https://github.com/qiniu/qmgo/blob/master/field_test.go)
+
+[More about automatically fields](https://github.com/qiniu/qmgo/wiki/Automatically-fields)
