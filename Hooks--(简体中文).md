@@ -172,6 +172,7 @@ func (u *User) AfterUpdate() error {
 	return nil
 }
 
+u := &User{}
 err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
 
 // 下面的代码也可以工作
