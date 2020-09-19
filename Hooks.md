@@ -140,13 +140,13 @@ cli.UpdateAll(ctx, bson.M{"name": "Lucas"}, bson.M{operator.Set: bson.M{"age": 2
 })
 ```
 
-### UpdateWithDocument
+### ReplaceOne
 
 - Implement the `Hook` method of `Update` through a custom struct (`User` in the following example)
 
 - Pass in `options.UpdateOptions` to make `Hook` work.
 
-- If the third parameter `doc` implement the `Hook` method, `options.UpdateOptions` can be ignore in `UpdateWithDocument`.
+- If the third parameter `doc` implement the `Hook` method, `options.UpdateOptions` can be ignore in `ReplaceOne`.
 
 - If you use the document `User` to directly implement methods and modify the document in the `BeforeUpdate()`, the modified document will be updated into the database.
 
@@ -170,10 +170,10 @@ func (u *User) AfterUpdate() error {
 }
 
 u := &User{}
-err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
+err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u)
 
 // following example also works
-// err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u, options.UpdateOptions{
+// err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u, options.UpdateOptions{
 //		UpdateHook: u,
 // })
 ```
