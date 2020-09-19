@@ -6,7 +6,7 @@ So the `Hook v1` of `Qmgo` will be different from the "general" `Hook` implement
 
 - The user implements the struct method of Hook, and passes it through `options` of a specific operation API, then `Qmgo` automatically do callback.
 
-- Only `InsertOne`、`InsertMany` and `UpdateWithDocument` can do hook without `options`
+- Only `InsertOne`、`InsertMany`、`Upsert` and `ReplaceOne` can do hook without `options`
 
 - If the `Hook` operation fails, there is no rollback operation in current version.
 
