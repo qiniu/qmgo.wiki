@@ -181,6 +181,48 @@ err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
 // })
 ```
 
+## Upsert Hook
+
+实现`Upsert`操作的`Hook`，用户需要实现结构体方法：
+
+```go
+BeforeInsert() error
+AfterInsert() error
+```
+
+在`Upsert`流程中
+
+- 通过自定义结构(下例的`User`)实现`Upsert` 的`Hook`的方法
+
+- 通过`options.UpsertOptions`传入来实现`Hook`回调
+
+- 如果第二个参数`doc`实现了`Upsert` 的`Hook`的方法，那么可以不传入`options.UpsertOptions`
+
+- 如果使用文档`User`来直接实现`Hook`的方法，在`BeforeUpsert()`中修改文档，修改后的文档会被插入数据库
+
+
+```go
+type User struct {
+	Name         string    `bson:"name"`
+	Age          int       `bson:"age"`
+}
+func (u *User) BeforeUpsert() error {
+	return nil
+}
+
+func (u *User) AfterUpsert() error {
+	return nil
+}
+
+u := &User{Name: "Alice", Age: 7}
+_, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u)
+
+// 下面的代码也可以运行
+// _, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u, options.UpsertOptions{
+//	UpsertHook: myHook,
+//})
+```
+
 ## Remove Hook
 
 实现`Remove`操作的`Hook`，用户需要实现结构体方法：
