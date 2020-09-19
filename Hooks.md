@@ -180,9 +180,11 @@ err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
 
 ## Upsert Hook
 
+User need to implement struct methods to use `Upsert Hook`：
+
 ```go
-BeforeInsert() error
-AfterInsert() error
+BeforeUpsert() error
+AfterUpsert() error
 ```
 
 In the `Upsert` API
