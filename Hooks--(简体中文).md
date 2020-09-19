@@ -8,7 +8,7 @@
 
 - 用户自己实现Hook的结构体方法，通过具体某个操作的`options`传递给`Qmgo`，`Qmgo` 自动回调
 
-- 这3个API `InsertOne`、`InsertMany` and `UpdateWithDocument` 的回调可以更简单，不依赖于options
+- 这几个API `InsertOne`、`InsertMany` 、`Upsert` and `ReplaceOne` 的回调可以更简单，不依赖于options
 
 
 - 如果`Hook`操作失败，暂时没有做回滚数据库操作的功能
@@ -143,7 +143,7 @@ cli.UpdateAll(ctx, bson.M{"name": "Lucas"}, bson.M{operator.Set: bson.M{"age": 2
 })
 ```
 
-### `UpdateWithDocument `
+### `ReplaceOne `
 
 - 通过自定义结构(下例中的`User`)实现`Update` 的`Hook`方法
 
@@ -173,10 +173,10 @@ func (u *User) AfterUpdate() error {
 }
 
 u := &User{}
-err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
+err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u)
 
 // 下面的代码也可以工作
-// err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u, options.UpdateOptions{
+// err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u, options.UpdateOptions{
 //		UpdateHook: u,
 // })
 ```
