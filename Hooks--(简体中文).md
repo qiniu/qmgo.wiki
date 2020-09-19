@@ -186,8 +186,8 @@ err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
 实现`Upsert`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeInsert() error
-AfterInsert() error
+BeforeUpsert() error
+AfterUpsert() error
 ```
 
 在`Upsert`流程中
