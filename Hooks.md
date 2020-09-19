@@ -178,6 +178,46 @@ err = cli.UpdateWithDocument(ctx, bson.M{"name": "Lucas"}, &u)
 // })
 ```
 
+## Upsert Hook
+
+```go
+BeforeInsert() error
+AfterInsert() error
+```
+
+In the `Upsert` API
+
+- Implement the `Hook` method of `Upsert` through a custom struct (`User` in the following example)
+
+- Pass in `options.UpsertOptions` to make `Hook` work
+
+- If the second parameter doc implement the `Hook` method, `options.UpsertOptions` can be ignore in Upsert.
+
+- If you use the document `User` to implement the method and modify the document in `BeforeUpsert()`, the modified document will be inserted into the database
+
+```go
+type User struct {
+	Name         string    `bson:"name"`
+	Age          int       `bson:"age"`
+}
+func (u *User) BeforeUpsert() error {
+	return nil
+}
+
+func (u *User) AfterUpsert() error {
+	return nil
+}
+
+u := &User{Name: "Alice", Age: 7}
+_, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u)
+
+// following example also works
+// _, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u, options.UpsertOptions{
+//	UpsertHook: myHook,
+//})
+```
+
+
 ## Remove Hook
 
 User need to implement struct methods to use `Remove Hook`：
