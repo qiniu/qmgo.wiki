@@ -19,9 +19,9 @@ _, err := cli.InsertOne(context.Background(), u)
 
 | Field    | support type       | support API                               |
 | -------- | ------------------ | ----------------------------------------- |
-| CreateAt | time.Time          | InsertOne / InsertMany/Upsert                    |
-| UpdateAt | time.Time          | InsertOne / InsertMany/Upsert/UpdateWithDocument |
-| Id       | primitive.ObjectID | InsertOne / InsertMany/Upser                    |
+| CreateAt | time.Time          | InsertOne / InsertMany / Upsert                    |
+| UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne |
+| Id       | primitive.ObjectID | InsertOne / InsertMany / Upser                    |
 
 # Custom fields
 
@@ -52,7 +52,7 @@ _, err := cli.InsertOne(context.Background(), u)
 // CreateTimeAt、UpdateTimeAt and MyId will be generated automatically 
   
 // suppose Id and ui is ready
-err = cli.UpdateWithDocument(context.Background(), bson.M{"_id": Id}, &ui)
+err = cli.ReplaceOne(context.Background(), bson.M{"_id": Id}, &ui)
 // UpdateTimeAt will update
 ```
 
@@ -61,5 +61,5 @@ err = cli.UpdateWithDocument(context.Background(), bson.M{"_id": Id}, &ui)
 | Field                 | support type                      | support API                                 |
 | --------------------- | --------------------------------- | ------------------------------------------- |
 | Custom createAt filed | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert             |
-| Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / UpdateWithDocument |
+| Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / ReplaceOne |
 | Custom Id field       | primitive.ObjectID/string         | InsertOne / InsertMany / Upsert                      |
