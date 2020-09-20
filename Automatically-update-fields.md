@@ -21,7 +21,7 @@ _, err := cli.InsertOne(context.Background(), u)
 | -------- | ------------------ | ----------------------------------------- |
 | CreateAt | time.Time          | InsertOne / InsertMany / Upsert                    |
 | UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne |
-| Id       | primitive.ObjectID | InsertOne / InsertMany / Upser                    |
+| Id       | primitive.ObjectID | InsertOne / InsertMany / Upsert                    |
 
 # Custom fields
 
