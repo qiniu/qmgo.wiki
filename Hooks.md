@@ -1,4 +1,4 @@
-# About Hooks v1:
+# About Hooks:
 
 Generally, User use `Hook` will implement the callback method through the operated document. But many operations of `Qmgo` don't have documents as parameter(like Update method), which we think it's a very concise way.
 
