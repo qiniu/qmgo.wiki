@@ -61,5 +61,5 @@ err = cli.ReplaceOne(context.Background(), bson.M{"_id": Id}, &ui)
 | Field                 | support type                      | support API                                 |
 | --------------------- | --------------------------------- | ------------------------------------------- |
 | Custom createAt filed | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert             |
-| Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / ReplaceOne |
+| Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / ReplaceOne |
 | Custom Id field       | primitive.ObjectID/string         | InsertOne / InsertMany / Upsert                      |
