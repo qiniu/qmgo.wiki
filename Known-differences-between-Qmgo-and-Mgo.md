@@ -11,11 +11,11 @@ About initial configuration, `qmgo` will refer to some of the `official mongoDB 
 	}
 	cli, err := Open(context.Background(), &cfg)
 ```
-# Interface
+# API
 
-- Most interfaces need `Context` as parameter
+- Most API need `Context` as parameter
 
-- the implement of `NewObjectID()` is different
+- The implement of `NewObjectID()` is different
 
 - Update interfaces(UpdateOne、UpdateAll...) must contain key beginning with '$':
 Following codes are illegal in `qmgo` or `official mongoDB driver`, which is legal in `mgo`
@@ -31,7 +31,11 @@ Following codes are illegal in `qmgo` or `official mongoDB driver`, which is leg
 	}
 	err = cli.UpdateOne(context.Background(), filter, update)
 ```
-   
+
+- Mgo will initial the field to default value of Go when it's not initialed, Qmgo will not。
+  For example, if you insert a field of slice type without initialization, it is `[]`in mongoDB when use Mgo, and `null` when use Qmgo 
+  https://github.com/qiniu/qmgo/issues/117   
+
 - The name of interface
 ```go
     Update(...) -> UpdateOne(...)
