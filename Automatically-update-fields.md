@@ -19,9 +19,9 @@ _, err := cli.InsertOne(context.Background(), u)
 
 | Field    | support type       | support API                               |
 | -------- | ------------------ | ----------------------------------------- |
-| CreateAt | time.Time          | InsertOne / InsertMany / Upsert                    |
-| UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne |
-| Id       | primitive.ObjectID | InsertOne / InsertMany / Upsert                    |
+| CreateAt | time.Time          | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                   |
+| UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne / UpdateId / UpsertId  |
+| Id       | primitive.ObjectID | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                    |
 
 # Custom fields
 
@@ -60,6 +60,6 @@ err = cli.ReplaceOne(context.Background(), bson.M{"_id": Id}, &ui)
 
 | Field                 | support type                      | support API                                 |
 | --------------------- | --------------------------------- | ------------------------------------------- |
-| Custom createAt filed | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert             |
+| Custom createAt filed | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / UpdateId / UpsertId            |
 | Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / ReplaceOne |
-| Custom Id field       | primitive.ObjectID/string         | InsertOne / InsertMany / Upsert                      |
+| Custom Id field       | primitive.ObjectID/string         | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                      |
