@@ -10,6 +10,8 @@ So the `Hook v1` of `Qmgo` will be different from the "general" `Hook` implement
 
 - If the `Hook` operation fails, there is no rollback operation in current version.
 
+- The hook before and after a certain operation takes effect independently, for example, you only need to implement `BeforeInsert() error` to make hook before insert work.
+
 ## Insert Hook
 
 User need to implement struct methods to use `Insert Hook`：
