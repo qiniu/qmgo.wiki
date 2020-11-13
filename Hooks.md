@@ -15,8 +15,8 @@ So the `Hook v1` of `Qmgo` will be different from the "general" `Hook` implement
 User need to implement struct methods to use `Insert Hook`：
 
 ```go
-BeforeInsert() error 
-AfterInsert() error
+BeforeInsert() error // implement it for hook before insert
+AfterInsert() error  // implement it for hook after insert
 ```
 
 ### InsertOne
@@ -100,8 +100,8 @@ _, err := cli.InsertMany(ctx, us)
 User need to implement struct methods to use `Update Hook`：
 
 ```go
-BeforeUpdate() error
-AfterUpdate() error
+BeforeUpdate() error // implement it for hook before update
+AfterUpdate() error // implement it for hook after update
 ```
 
 ### `UpdateOne`/`UpdateAll`
@@ -183,8 +183,8 @@ err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u)
 User need to implement struct methods to use `Upsert Hook`：
 
 ```go
-BeforeUpsert() error
-AfterUpsert() error
+BeforeUpsert() error // implement it for hook before upsert
+AfterUpsert() error // implement it for hook before upsert
 ```
 
 In the `Upsert` API
@@ -225,8 +225,8 @@ _, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u)
 User need to implement struct methods to use `Remove Hook`：
 
 ```go
-BeforeRemove() error
-AfterRemove() error
+BeforeRemove() error // implement it for hook before remove
+AfterRemove() error // implement it for hook before remove
 ```
 
 ### `Remove`/`RemoveAll`
