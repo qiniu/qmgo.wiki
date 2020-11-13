@@ -267,8 +267,8 @@ _, err = cli.RemoveAll(ctx, bson.M{"age": "7"}, options.RemoveOptions{
 User need to implement struct methods to use `Query Hook`：
 
 ```go
-BeforeQuery() error
-AfterQuery() error
+BeforeQuery() error // implement it for hook before query
+AfterQuery() error // implement it for hook before query
 ```
 
 ### `Find().One/Find().All()`
