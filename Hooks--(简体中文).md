@@ -10,7 +10,7 @@
 
 - 如果`Hook`操作失败，暂时没有做回滚数据库操作的功能
 
-- 某操作前和操作后的hook生效是互相独立的，即只需要实现`BeforeInsert`就能实现Insert前的hook
+- 某操作前和操作后的hook生效是互相独立的，即只需要实现`BeforeInsert() error`就能实现Insert前的hook
 
 ## Insert Hook
 
