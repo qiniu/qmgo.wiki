@@ -16,8 +16,8 @@
 实现`Insert Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeInsert() error 
-AfterInsert() error
+BeforeInsert() error // 实现本方法让insert前的hook生效
+AfterInsert() error  // 实现本方法让insert后的hook生效
 ```
 
 ### InsertOne
@@ -102,8 +102,8 @@ _, err := cli.InsertMany(ctx, us, options.InsertManyOptions{
 实现`Update`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeUpdate() error
-AfterUpdate() error
+BeforeUpdate() error // 实现本方法让update前的hook生效
+AfterUpdate() error // 实现本方法让update后的hook生效
 ```
 
 ### `UpdateOne`/`UpdateAll`
@@ -184,8 +184,8 @@ err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u)
 实现`Upsert`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeUpsert() error
-AfterUpsert() error
+BeforeUpsert() error // 实现本方法让upsert前的hook生效
+AfterUpsert() error // 实现本方法让upser后的hook生效
 ```
 
 在`Upsert`流程中
@@ -226,8 +226,8 @@ _, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u)
 实现`Remove`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeRemove() error
-AfterRemove() error
+BeforeRemove() error // 实现本方法让remove前的hook生效
+AfterRemove() error // 实现本方法让remove后的hook生效
 ```
 
 ### `Remove`/`RemoveAll`
@@ -267,8 +267,8 @@ _, err = cli.RemoveAll(ctx, bson.M{"age": "7"}, options.RemoveOptions{
 实现`Query`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeQuery() error
-AfterQuery() error
+BeforeQuery() error // 实现本方法让query前的hook生效
+AfterQuery() error // 实现本方法让query后的hook生效
 ```
 
 ### `Find().One/Find().All()`
