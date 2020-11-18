@@ -17,7 +17,7 @@ _, err := cli.InsertOne(context.Background(), u)
 
 - Support fields:
 
-| Field    | support type       | support API                               |
+| Field    | Supported type       | Supported API                               |
 | -------- | ------------------ | ----------------------------------------- |
 | CreateAt | time.Time          | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                   |
 | UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne / UpdateId / UpsertId  |
@@ -58,7 +58,7 @@ err = cli.ReplaceOne(context.Background(), bson.M{"_id": Id}, &ui)
 
 - Supported fields
 
-| Field                 | support type                      | support API                                 |
+| Field                 | Supported type                      | Supported API                                 |
 | --------------------- | --------------------------------- | ------------------------------------------- |
 | Custom createAt filed | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / UpdateId / UpsertId            |
 | Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / ReplaceOne |
