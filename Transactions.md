@@ -1,5 +1,5 @@
 ## precondition：
-- version of mongoDB server >= v4.0
+- Version of mongoDB server >= v4.0
 - Topology of mongoDB server should be replica set
 ## Usage
 - You can use transactions:
