@@ -1,4 +1,4 @@
-# Initial configuration
+# configuration
 
 About initial configuration, `qmgo` will refer to some of the `official mongoDB driver`, such as using `ReadPref` instead of `Mgo`'s `Mode`
 
@@ -12,7 +12,6 @@ About initial configuration, `qmgo` will refer to some of the `official mongoDB 
 	cli, err := Open(context.Background(), &cfg)
 ```
 # API
-
 - Most API need `Context` as parameter
 
 - The implement of `NewObjectID()` is different
@@ -32,12 +31,19 @@ Following codes are illegal in `qmgo` or `official mongoDB driver`, which is leg
 	err = cli.UpdateOne(context.Background(), filter, update)
 ```
 
-- Mgo will initial the field to default value of Go when it's not initialed, Qmgo will not。
-  For example, if you insert a field of slice type without initialization, it is `[]`in mongoDB when use Mgo, and `null` when use Qmgo 
-  https://github.com/qiniu/qmgo/issues/117   
-
 - The name of interface
 ```go
     Update(...) -> UpdateOne(...)
     Insert(...) -> InsertOne(...)
 ```
+
+# Different data in MongoDB
+
+- Insert uint32 data become BSON int64 in MongoDB, sometimes cause error when consume it.
+  [Issue in qmgo](https://github.com/qiniu/qmgo/issues/132)
+  [Issut to fix the difference when call distinct()](https://github.com/qiniu/qmgo/pull/113)
+  [Issue in Mongo-official-driver](https://github.com/mongodb/mongo-go-driver/pull/193).
+
+- Mgo will initial the field to default value of Go when it's not initialed, Qmgo will not。
+  For example, if you insert a field of slice type without initialization, it is `[]`in mongoDB when use Mgo, and `null` when use Qmgo 
+  https://github.com/qiniu/qmgo/issues/117   
