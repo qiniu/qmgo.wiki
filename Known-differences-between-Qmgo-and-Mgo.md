@@ -37,7 +37,7 @@ Following codes are illegal in `qmgo` or `official mongoDB driver`, which is leg
     Insert(...) -> InsertOne(...)
 ```
 
-# Different data in MongoDB
+# Data is different in MongoDB
 
 - Insert uint32 data become BSON int64 in MongoDB, sometimes cause error when consume it.
   [Issue in qmgo](https://github.com/qiniu/qmgo/issues/132)
