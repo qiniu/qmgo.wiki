@@ -1,4 +1,4 @@
-# configuration
+# Configuration
 
 About initial configuration, `qmgo` will refer to some of the `official mongoDB driver`, such as using `ReadPref` instead of `Mgo`'s `Mode`
 
