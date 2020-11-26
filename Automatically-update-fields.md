@@ -23,6 +23,8 @@ _, err := cli.InsertOne(context.Background(), u)
 | UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne / UpdateId / UpsertId  |
 | Id       | primitive.ObjectID | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                    |
 
+**note**:To Field `Id` and API `Upsert`,if replacement document in `Upsert` has "_id" field and the document is exist, please initial it with existing id.
+
 # Custom fields
 
 - The document *struct has to implement:
@@ -63,3 +65,5 @@ err = cli.ReplaceOne(context.Background(), bson.M{"_id": Id}, &ui)
 | Custom createAt filed | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / UpdateId / UpsertId            |
 | Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / ReplaceOne |
 | Custom Id field       | primitive.ObjectID/string         | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                      |
+
+**note**:To Field `Custom Id` and API `Upsert`,if replacement document in `Upsert` has "_id" field and the document is exist, please initial it with existing id.
