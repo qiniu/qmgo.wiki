@@ -23,7 +23,7 @@ _, err := cli.InsertOne(context.Background(), u)
 | UpdateAt | time.Time          | InsertOne / InsertMany / Upsert / ReplaceOne / UpdateId / UpsertId  |
 | Id       | primitive.ObjectID | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                    |
 
-**Note**:To Field `Id` and API `Upsert`,if replacement document in `Upsert` has "_id" field and the document exists, please initial it with existing id.
+**Note**: To field `Id` and API `Upsert`,if replacement document in `Upsert` has "_id" field and the document exists, please initial it with existing id.
 
 # Custom fields
 
@@ -66,4 +66,4 @@ err = cli.ReplaceOne(context.Background(), bson.M{"_id": Id}, &ui)
 | Custom updateAt field | time.Time / int64(unix timestamp) | InsertOne / InsertMany / Upsert / ReplaceOne |
 | Custom Id field       | primitive.ObjectID/string         | InsertOne / InsertMany / Upsert / UpdateId / UpsertId                      |
 
-**Note**:To Field `Custom Id` and API `Upsert`,if replacement document in `Upsert` has "_id" field and the document exists, please initial it with existing id.
+**Note**:To field `Custom Id` and API `Upsert`,if replacement document in `Upsert` has "_id" field and the document exists, please initial it with existing id.
