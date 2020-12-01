@@ -14,7 +14,7 @@ About initial configuration, `qmgo` will refer to some of the `official mongoDB 
 # API
 - Most API need `Context` as parameter
 
-- The implement of `NewObjectID()` is different
+- The implement of `NewObjectID()` is different，`ObjectId` is string in mgo and [12]byte in qmgo
 
 - Update interfaces(UpdateOne、UpdateAll...) must contain key beginning with '$':
 Following codes are illegal in `qmgo` or `official mongoDB driver`, which is legal in `mgo`
