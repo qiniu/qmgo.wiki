@@ -17,8 +17,8 @@ So the `Hook v1` of `Qmgo` will be different from the "general" `Hook` implement
 User need to implement struct methods to use `Insert Hook`：
 
 ```go
-BeforeInsert() error // implement it for hook before insert
-AfterInsert() error  // implement it for hook after insert
+BeforeInsert(ctx context.Context) error // implement it for hook before insert
+AfterInsert(ctx context.Context) error  // implement it for hook after insert
 ```
 
 ### InsertOne
@@ -38,11 +38,11 @@ type User struct {
 	Name         string    `bson:"name"`
 	Age          int       `bson:"age"`
 }
-func (u *User) BeforeInsert() error {
+func (u *User) BeforeInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
-func (u *User) AfterInsert() error {
+func (u *User) AfterInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
@@ -76,11 +76,11 @@ type User struct {
 	Name         string    `bson:"name"`
 	Age          int       `bson:"age"`
 }
-func (u *User) BeforeInsert() error {
+func (u *User) BeforeInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
-func (u *User) AfterInsert() error {
+func (u *User) AfterInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
@@ -102,8 +102,8 @@ _, err := cli.InsertMany(ctx, us)
 User need to implement struct methods to use `Update Hook`：
 
 ```go
-BeforeUpdate() error // implement it for hook before update
-AfterUpdate() error // implement it for hook after update
+BeforeUpdate(ctx context.Context) error // implement it for hook before update
+AfterUpdate(ctx context.Context) error // implement it for hook after update
 ```
 
 ### `UpdateOne`/`UpdateAll`
@@ -119,11 +119,11 @@ type MyUpdateHook struct {
 	beforeUpdateCount int
 	afterUpdateCount  int
 }
-func (u *MyUpdateHook) BeforeUpdate() error {
+func (u *MyUpdateHook) BeforeUpdate(ctx context.Context) error {
 	u.beforeUpdateCount++
 	return nil
 }
-func (u *MyUpdateHook) AfterUpdate() error {
+func (u *MyUpdateHook) AfterUpdate(ctx context.Context) error {
 	u.afterUpdateCount++
 	return nil
 }
@@ -161,12 +161,12 @@ type User struct {
 	afterUpdate  int
 }
 
-func (u *User) BeforeUpdate() error {
+func (u *User) BeforeUpdate(ctx context.Context) error {
 	u.beforeUpdate++
 	return nil
 }
 
-func (u *User) AfterUpdate() error {
+func (u *User) AfterUpdate(ctx context.Context) error {
 	u.afterUpdate++
 	return nil
 }
@@ -185,8 +185,8 @@ err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u)
 User need to implement struct methods to use `Upsert Hook`：
 
 ```go
-BeforeUpsert() error // implement it for hook before upsert
-AfterUpsert() error // implement it for hook before upsert
+BeforeUpsert(ctx context.Context) error // implement it for hook before upsert
+AfterUpsert(ctx context.Context) error // implement it for hook before upsert
 ```
 
 In the `Upsert` API
@@ -204,11 +204,11 @@ type User struct {
 	Name         string    `bson:"name"`
 	Age          int       `bson:"age"`
 }
-func (u *User) BeforeUpsert() error {
+func (u *User) BeforeUpsert(ctx context.Context) error {
 	return nil
 }
 
-func (u *User) AfterUpsert() error {
+func (u *User) AfterUpsert(ctx context.Context) error {
 	return nil
 }
 
@@ -227,8 +227,8 @@ _, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u)
 User need to implement struct methods to use `Remove Hook`：
 
 ```go
-BeforeRemove() error // implement it for hook before remove
-AfterRemove() error // implement it for hook before remove
+BeforeRemove(ctx context.Context) error // implement it for hook before remove
+AfterRemove(ctx context.Context) error // implement it for hook before remove
 ```
 
 ### `Remove`/`RemoveAll`
@@ -243,12 +243,12 @@ type MyRemoveHook struct {
 	afterCount  int
 }
 
-func (m *MyRemoveHook) BeforeRemove() error {
+func (m *MyRemoveHook) BeforeRemove(ctx context.Context) error {
 	m.beforeCount++
 	return nil
 }
 
-func (m *MyRemoveHook) AfterRemove() error {
+func (m *MyRemoveHook) AfterRemove(ctx context.Context) error {
 	m.afterCount++
 	return nil
 }
@@ -269,8 +269,8 @@ _, err = cli.RemoveAll(ctx, bson.M{"age": "7"}, options.RemoveOptions{
 User need to implement struct methods to use `Query Hook`：
 
 ```go
-BeforeQuery() error // implement it for hook before query
-AfterQuery() error // implement it for hook before query
+BeforeQuery(ctx context.Context) error // implement it for hook before query
+AfterQuery(ctx context.Context) error // implement it for hook before query
 ```
 
 ### `Find().One/Find().All()`
@@ -284,12 +284,12 @@ type MyQueryHook struct {
 	afterCount  int
 }
 
-func (q *MyQueryHook) BeforeQuery() error {
+func (q *MyQueryHook) BeforeQuery(ctx context.Context) error {
 	q.beforeCount++
 	return nil
 }
 
-func (q *MyQueryHook) AfterQuery() error {
+func (q *MyQueryHook) AfterQuery(ctx context.Context) error {
 	q.afterCount++
 	return nil
 }
