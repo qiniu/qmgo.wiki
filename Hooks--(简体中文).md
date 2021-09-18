@@ -17,8 +17,8 @@
 实现`Insert Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeInsert() error // 实现本方法让insert前的hook生效
-AfterInsert() error  // 实现本方法让insert后的hook生效
+BeforeInsert(ctx context.Context) error // 实现本方法让insert前的hook生效
+AfterInsert(ctx context.Context) error  // 实现本方法让insert后的hook生效
 ```
 
 ### InsertOne
@@ -38,11 +38,11 @@ type User struct {
 	Name         string    `bson:"name"`
 	Age          int       `bson:"age"`
 }
-func (u *User) BeforeInsert() error {
+func (u *User) BeforeInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
-func (u *User) AfterInsert() error {
+func (u *User) AfterInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
@@ -76,11 +76,11 @@ type User struct {
 	Name         string    `bson:"name"`
 	Age          int       `bson:"age"`
 }
-func (u *User) BeforeInsert() error {
+func (u *User) BeforeInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
-func (u *User) AfterInsert() error {
+func (u *User) AfterInsert(ctx context.Context) error {
   fmt.Println("before insert called")
 	return nil
 }
@@ -103,8 +103,8 @@ _, err := cli.InsertMany(ctx, us, options.InsertManyOptions{
 实现`Update`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeUpdate() error // 实现本方法让update前的hook生效
-AfterUpdate() error // 实现本方法让update后的hook生效
+BeforeUpdate(ctx context.Context) error // 实现本方法让update前的hook生效
+AfterUpdate(ctx context.Context) error // 实现本方法让update后的hook生效
 ```
 
 ### `UpdateOne`/`UpdateAll`
@@ -120,11 +120,11 @@ type MyUpdateHook struct {
 	beforeUpdateCount int
 	afterUpdateCount  int
 }
-func (u *MyUpdateHook) BeforeUpdate() error {
+func (u *MyUpdateHook) BeforeUpdate(ctx context.Context) error {
 	u.beforeUpdateCount++
 	return nil
 }
-func (u *MyUpdateHook) AfterUpdate() error {
+func (u *MyUpdateHook) AfterUpdate(ctx context.Context) error {
 	u.afterUpdateCount++
 	return nil
 }
@@ -161,12 +161,12 @@ type User struct {
 	afterUpdate  int
 }
 
-func (u *User) BeforeUpdate() error {
+func (u *User) BeforeUpdate(ctx context.Context) error {
 	u.beforeUpdate++
 	return nil
 }
 
-func (u *User) AfterUpdate() error {
+func (u *User) AfterUpdate(ctx context.Context) error {
 	u.afterUpdate++
 	return nil
 }
@@ -185,8 +185,8 @@ err = cli.ReplaceOne(ctx, bson.M{"name": "Lucas"}, &u)
 实现`Upsert`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeUpsert() error // 实现本方法让upsert前的hook生效
-AfterUpsert() error // 实现本方法让upser后的hook生效
+BeforeUpsert(ctx context.Context) error // 实现本方法让upsert前的hook生效
+AfterUpsert(ctx context.Context) error // 实现本方法让upser后的hook生效
 ```
 
 在`Upsert`流程中
@@ -205,11 +205,11 @@ type User struct {
 	Name         string    `bson:"name"`
 	Age          int       `bson:"age"`
 }
-func (u *User) BeforeUpsert() error {
+func (u *User) BeforeUpsert(ctx context.Context) error {
 	return nil
 }
 
-func (u *User) AfterUpsert() error {
+func (u *User) AfterUpsert(ctx context.Context) error {
 	return nil
 }
 
@@ -227,8 +227,8 @@ _, err = cli.Upsert(context.Background(), bson.M{"name": "Lucas"}, u)
 实现`Remove`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeRemove() error // 实现本方法让remove前的hook生效
-AfterRemove() error // 实现本方法让remove后的hook生效
+BeforeRemove(ctx context.Context) error // 实现本方法让remove前的hook生效
+AfterRemove(ctx context.Context) error // 实现本方法让remove后的hook生效
 ```
 
 ### `Remove`/`RemoveAll`
@@ -242,12 +242,12 @@ type MyRemoveHook struct {
 	afterCount  int
 }
 
-func (m *MyRemoveHook) BeforeRemove() error {
+func (m *MyRemoveHook) BeforeRemove(ctx context.Context) error {
 	m.beforeCount++
 	return nil
 }
 
-func (m *MyRemoveHook) AfterRemove() error {
+func (m *MyRemoveHook) AfterRemove(ctx context.Context) error {
 	m.afterCount++
 	return nil
 }
@@ -268,8 +268,8 @@ _, err = cli.RemoveAll(ctx, bson.M{"age": "7"}, options.RemoveOptions{
 实现`Query`操作的`Hook`，用户需要实现结构体方法：
 
 ```go
-BeforeQuery() error // 实现本方法让query前的hook生效
-AfterQuery() error // 实现本方法让query后的hook生效
+BeforeQuery(ctx context.Context) error // 实现本方法让query前的hook生效
+AfterQuery(ctx context.Context) error // 实现本方法让query后的hook生效
 ```
 
 ### `Find().One/Find().All()`
@@ -283,12 +283,12 @@ type MyQueryHook struct {
 	afterCount  int
 }
 
-func (q *MyQueryHook) BeforeQuery() error {
+func (q *MyQueryHook) BeforeQuery(ctx context.Context) error {
 	q.beforeCount++
 	return nil
 }
 
-func (q *MyQueryHook) AfterQuery() error {
+func (q *MyQueryHook) AfterQuery(ctx context.Context) error {
 	q.afterCount++
 	return nil
 }
